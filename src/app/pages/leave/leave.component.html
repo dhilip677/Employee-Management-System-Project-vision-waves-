@@ -1,0 +1,58 @@
+<div class="leave-container">
+
+  <h2>Leave Management</h2>
+
+  <!-- 🔥 FORM -->
+  <form [formGroup]="form" (ngSubmit)="submit()" class="leave-form">
+
+    <input type="number" formControlName="employeeId" placeholder="Employee ID">
+
+    <input type="date" formControlName="startDate">
+
+    <input type="date" formControlName="endDate">
+
+    <input type="text" formControlName="reason" placeholder="Reason">
+
+    <button type="submit">
+      {{ editId ? 'Update' : 'Submit' }}
+    </button>
+
+    <button type="button" (click)="reset()" *ngIf="editId">
+      Cancel
+    </button>
+
+  </form>
+
+  <!-- 🔥 TABLE -->
+  <table *ngIf="leaves.length > 0">
+    <thead>
+    <tr>
+      <th>Employee</th>
+      <th>Email</th>
+      <th>Start Date</th>
+      <th>End Date</th>
+      <th>Reason</th>
+      <th>Action</th>
+    </tr>
+    </thead>
+
+    <tbody>
+    <tr *ngFor="let leave of leaves">
+      <td>{{ leave.employee?.firstName }} {{ leave.employee?.lastName }}</td>
+      <td>{{ leave.employee?.email }}</td>
+      <td>{{ leave.startDate }}</td>
+      <td>{{ leave.endDate }}</td>
+      <td>{{ leave.reason }}</td>
+      <td>
+        <button (click)="edit(leave)">Edit</button>
+        <button (click)="delete(leave.id)">Delete</button>
+      </td>
+    </tr>
+    </tbody>
+  </table>
+
+  <div *ngIf="leaves.length === 0">
+    No Leave Records Found
+  </div>
+
+</div>

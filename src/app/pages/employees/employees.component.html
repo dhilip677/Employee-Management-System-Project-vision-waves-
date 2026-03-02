@@ -1,0 +1,39 @@
+<h2> <b> Employees </b> </h2>
+
+<form [formGroup]="form" (ngSubmit)="onSubmit()">
+  <input formControlName="firstName" placeholder="First Name">
+  <input formControlName="lastName" placeholder="Last Name">
+  <input formControlName="email" placeholder="Email">
+  <input formControlName="department" placeholder="Department">
+  <input formControlName="role" placeholder="Role">
+  <input formControlName="phone" placeholder="Phone">
+
+  <button type="submit">
+    {{ editingId ? 'Update' : 'Save' }}
+  </button>
+</form>
+
+<table border="1">
+  <tr>
+    <th>ID</th>
+    <th>Name</th>
+    <th>Email</th>
+    <th>Department</th>
+    <th>Role</th>
+    <th>Phone</th>
+    <th>Actions</th>
+  </tr>
+
+  <tr *ngFor="let emp of employees">
+    <td>{{ emp.id }}</td>
+    <td>{{ emp.firstName }} {{ emp.lastName }}</td>
+    <td>{{ emp.email }}</td>
+    <td>{{ emp.department }}</td>
+    <td>{{ emp.role }}</td>
+    <td>{{ emp.phone }}</td>
+    <td>
+      <button (click)="edit(emp)">Edit</button>
+      <button (click)="delete(emp.id)">Delete</button>
+    </td>
+  </tr>
+</table>

@@ -1,0 +1,70 @@
+<div class="performance-container">
+
+  <h2>Performance</h2>
+
+  <!-- ===== FORM SECTION ===== -->
+  <form class="performance-form"
+        [formGroup]="form"
+        (ngSubmit)="submit()">
+
+    <input type="number"
+           formControlName="employeeId"
+           placeholder="Employee ID">
+
+    <input type="text"
+           formControlName="review"
+           placeholder="Review">
+
+    <input type="number"
+           formControlName="rating"
+           placeholder="Rating (1-10)">
+
+    <button type="submit">
+      {{ editId ? 'Update' : 'Submit' }}
+    </button>
+
+  </form>
+
+  <!-- ===== TABLE SECTION ===== -->
+  <table class="performance-table"
+         *ngIf="performances.length > 0">
+
+    <thead>
+    <tr>
+      <th>Employee</th>
+      <th>Review</th>
+      <th>Rating</th>
+      <th>Action</th>
+    </tr>
+    </thead>
+
+    <tbody>
+    <tr *ngFor="let p of performances">
+
+      <td>
+        {{ p.employee?.firstName }}
+        {{ p.employee?.lastName }}
+      </td>
+
+      <td>{{ p.review }}</td>
+
+      <td>{{ p.rating }}</td>
+
+      <td>
+        <button class="btn-edit"
+                (click)="edit(p)">
+          Edit
+        </button>
+
+        <button class="btn-delete"
+                (click)="delete(p.id)">
+          Delete
+        </button>
+      </td>
+
+    </tr>
+    </tbody>
+
+  </table>
+
+</div>

@@ -1,0 +1,28 @@
+<h2><b>Attendance</b></h2>
+
+<form [formGroup]="form" (ngSubmit)="submit()">
+  <input formControlName="employeeId" placeholder="Employee ID">
+  <select formControlName="status">
+    <option value="PRESENT">Present</option>
+    <option value="ABSENT">Absent</option>
+  </select>
+  <input type="date" formControlName="date">
+  <button type="submit">Mark</button>
+</form>
+
+<table border="1">
+  <tr>
+    <th>ID</th>
+    <th>Employee ID</th>
+    <th>Status</th>
+    <th>Date</th>
+    <th>Action</th>
+  </tr>
+  <tr *ngFor="let att of attendanceList">
+    <td>{{ att.id }}</td>
+    <td>{{ att.employeeId }}</td>
+    <td>{{ att.status }}</td>
+    <td>{{ att.date }}</td>
+    <td><button (click)="delete(att.id)">Delete</button></td>
+  </tr>
+</table>
